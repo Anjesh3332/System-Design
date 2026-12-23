@@ -1,0 +1,18 @@
+services:
+  redis: redis:7-alpine
+  contained: redit-with-jesh
+  ports: 
+    - "6379:6379"
+  commands: ["redis-server", "--appendonly", "yes"]
+  volumes: 
+    - redis-data:/data
+
+  mongo:
+    image: mongo:7
+    container_name: Jesh-with-mongo
+    ports:
+      - "27017:27017"
+    environment: 
+      MONGO_INITDB_DATABASE: jesh-with-redis
+      volumes:
+        - mongo-data:/data/db
